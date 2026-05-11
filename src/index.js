@@ -1,19 +1,21 @@
-import createElement from "./core/createElement.js";
-import render from "./core/render.js";
+import createElement from "../src/core/createElement.js";
+import render from "../src/core/render.js";
 
+const container = document.getElementById("root");
 
-const body = document.getElementById("root");
-const element = createElement("div", null,
-    createElement("div", { id: "left"},
-        createElement("h1", null, "mushahid raza"),
-        createElement("p", null, "hi am going to replicate the react virtual dom to create the mini react frame work")
-    ),
-    createElement("div", { id: "right" },
-        createElement("p", { id: "intro" }, "by the way i am mushahid a softwere engineer and you already know what am i building smillie"),
-    ),
-    "jhjsdhcjsdcb"
-);
+function setCount(){
+    count= count+ 1;
+}
 
-render(element, body);
+export function update() {
 
-console.log("virtual dom", element);
+    const element = createElement(
+        "div",
+        null,
+        createElement("h1", null, `Count: ${count}`),
+    );
+    render(element, container);
+}
+
+update();
+  

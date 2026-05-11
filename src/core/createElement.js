@@ -9,7 +9,6 @@ function createTextElement(text){
 }
 
 function createElement(type, props, ...children){
-    console.log("childeren: ", children)
     return {
         type,
         props: {

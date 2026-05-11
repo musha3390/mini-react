@@ -1,13 +1,11 @@
-import createDom from "../dom/createDom.js";
+import reconcile from "./reconsile.js";
 
-function render(element, container){
-    const dom = createDom(element);
+let oldRootFiber = null;
 
-    element.props.children.map((child) => {
-        return render(child, dom);
-    })
-
-    container.appendChild(dom);
+function render(element, container) {
+    reconcile(container, oldRootFiber, element);
+    oldRootFiber = element;
+    console.log(element);
 }
 
 export default render;

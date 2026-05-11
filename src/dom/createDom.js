@@ -1,13 +1,12 @@
-function createDom(fiber){
-    const dom = fiber.type==="TEXT_ELEMENT" ? 
-        document.createTextNode(""): 
-        document.createElement(fiber.type);
+import updateDom from "./updateDom.js";
 
-    Object.keys(fiber.props).
-    filter((key)=> key!=="children").
-    forEach((name) => {
-        dom[name] = fiber.props[name];
-    });
+function createDom(fiber) {
+    const dom =
+        fiber.type === "TEXT_ELEMENT"
+            ? document.createTextNode("")
+            : document.createElement(fiber.type);
+
+    updateDom(dom, {}, fiber.props);
 
     return dom;
 }
